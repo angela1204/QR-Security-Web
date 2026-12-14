@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI 輔助 QR Code 網址安全檢測系統</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <h1>🛡️ AI 輔助 QR Code 網址安全檢測系統</h1>
+        <p>AI-Assisted QR Code Security Scanner</p>
+        <p>上傳 QR Code 圖片，檢測網址的潛在安全風險。</p>
+    </header>
+
+    <main>
+
+        <div class="container">
+
+            <!-- 左側：圖片上傳區 -->
+            <section class="panel">
+
+                <h2>① 上傳 QR Code</h2>
+
+                <label for="imageInput">請選擇 QR Code 圖片</label>
+
+                <input type="file" id="imageInput" accept="image/png,image/jpeg,image/webp">
+
+                <div class="preview-box">
+                    <img id="preview" alt="QR Code 預覽" hidden>
+                    <p id="placeholder">尚未上傳圖片</p>
+                </div>
+
+                <button id="scanBtn">開始安全檢測</button>
+
+                <button id="clearBtn">清除圖片與結果</button>
+
+            </section>
+
+            <!-- 右側：檢測結果區 -->
+            <section class="panel">
+
+                <h2>② 安全檢測結果</h2>
+
+                <div id="riskBox" class="risk-box" aria-live="polite">
+                    <h2 id="riskLevel">等待檢測</h2>
+                    <p id="riskScore">風險分數：-- / 8</p>
+                </div>
+
+                <h3>辨識內容</h3>
+                <div id="urlOutput" class="output">尚無結果</div>
+
+                <h3>判斷原因</h3>
+                <div id="reasonOutput" class="output">尚無結果</div>
+
+                <h3>安全建議</h3>
+                <div id="adviceOutput" class="output">尚無結果</div>
+
+            </section>
+
+        </div>
+
+        <!-- 快速測試區 -->
+        <section class="panel examples">
+
+            <h2>③ 快速體驗範例</h2>
+
+            <p>沒有 QR Code 圖片嗎？可以使用以下範例進行測試。</p>
+
+            <button id="lowExample">低風險範例</button>
+
+            <button id="mediumExample">中風險範例</button>
+
+            <button id="highExample">高風險範例</button>
+
+        </section>
+
+        <!-- 安全提醒 -->
+        <section class="notice">
+
+            <h2>⚠️ 安全提醒</h2>
+
+            <p>本系統採用規則式網址風險評估。</p>
+
+            <p>圖片於使用者的瀏覽器內進行處理，不主動開啟或連線至待檢測網站。</p>
+
+            <p>低風險不代表網站一定安全，請仍保持警覺。</p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>資訊安全期末專題｜AI 輔助開發</p>
+    </footer>
+
+</body>
+</html>

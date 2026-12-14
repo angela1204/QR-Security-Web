@@ -1,0 +1,271 @@
+
+/* 全域設定 */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Microsoft JhengHei", Arial, sans-serif;
+    background-color: #f1f5f9;
+    color: #1e293b;
+    line-height: 1.6;
+}
+
+/* 網頁標題 */
+header {
+    background: linear-gradient(135deg, #0f172a, #1e3a5f);
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+header h1 {
+    margin: 0 0 10px;
+    font-size: 30px;
+}
+
+header p {
+    margin: 5px 0;
+    color: #cbd5e1;
+}
+
+/* 主要內容 */
+main {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+/* 左右兩欄排版 */
+.container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+/* 白色內容區塊 */
+.panel {
+    background-color: white;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.panel h2 {
+    margin-top: 0;
+    color: #1e3a5f;
+}
+
+.panel h3 {
+    margin-bottom: 8px;
+    font-size: 16px;
+}
+
+/* 圖片上傳 */
+input[type="file"] {
+    display: block;
+    width: 100%;
+    margin: 15px 0;
+    padding: 12px;
+    background-color: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+}
+
+/* 圖片預覽區 */
+.preview-box {
+    min-height: 250px;
+    background-color: #f8fafc;
+    border: 2px dashed #94a3b8;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+#preview {
+    max-width: 100%;
+    max-height: 280px;
+    object-fit: contain;
+}
+
+#placeholder {
+    color: #64748b;
+}
+
+/* 按鈕共同設定 */
+button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    filter: brightness(0.9);
+}
+
+button:focus-visible {
+    outline: 3px solid #38bdf8;
+    outline-offset: 3px;
+}
+
+/* 開始檢測按鈕 */
+#scanBtn {
+    width: 100%;
+    background-color: #2563eb;
+    color: white;
+    margin-bottom: 10px;
+}
+
+/* 清除按鈕 */
+#clearBtn {
+    width: 100%;
+    background-color: #e2e8f0;
+    color: #334155;
+}
+
+/* 風險結果顯示區 */
+.risk-box {
+    text-align: center;
+    padding: 20px;
+    border: 2px solid #94a3b8;
+    border-radius: 12px;
+    background-color: #f8fafc;
+}
+
+.risk-box h2 {
+    margin: 0;
+    color: inherit;
+    font-size: 28px;
+}
+
+.risk-box p {
+    margin-bottom: 0;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* 低風險：綠色 */
+.risk-box.low {
+    background-color: #f0fdf4;
+    border-color: #16a34a;
+    color: #15803d;
+}
+
+/* 中風險：橘色 */
+.risk-box.medium {
+    background-color: #fffbeb;
+    border-color: #d97706;
+    color: #b45309;
+}
+
+/* 高風險：紅色 */
+.risk-box.high {
+    background-color: #fef2f2;
+    border-color: #dc2626;
+    color: #b91c1c;
+}
+
+/* 無法判斷：灰色 */
+.risk-box.unknown {
+    background-color: #f1f5f9;
+    border-color: #64748b;
+    color: #475569;
+}
+
+/* 辨識內容、判斷原因、安全建議 */
+.output {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 12px;
+    min-height: 50px;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+/* 快速體驗範例 */
+.examples {
+    margin-top: 24px;
+    text-align: center;
+}
+
+.examples button {
+    margin: 6px;
+    color: white;
+}
+
+#lowExample {
+    background-color: #15803d;
+}
+
+#mediumExample {
+    background-color: #b45309;
+}
+
+#highExample {
+    background-color: #dc2626;
+}
+
+/* 安全提醒 */
+.notice {
+    margin-top: 24px;
+    padding: 20px;
+    background-color: #fffbeb;
+    border-left: 5px solid #d97706;
+    border-radius: 8px;
+}
+
+.notice h2 {
+    margin-top: 0;
+    color: #92400e;
+}
+
+.notice p {
+    margin: 5px 0;
+}
+
+/* 網頁底部 */
+footer {
+    background-color: #0f172a;
+    color: #cbd5e1;
+    text-align: center;
+    padding: 15px;
+    margin-top: 35px;
+}
+
+/* 手機版響應式設計 */
+@media (max-width: 768px) {
+
+    .container {
+        grid-template-columns: 1fr;
+    }
+
+    header h1 {
+        font-size: 23px;
+    }
+
+    main {
+        padding: 0 12px;
+    }
+
+    .panel {
+        padding: 18px;
+    }
+
+    .examples button {
+        width: 100%;
+        margin: 5px 0;
+    }
+
+    .preview-box {
+        min-height: 200px;
+    }
+}
